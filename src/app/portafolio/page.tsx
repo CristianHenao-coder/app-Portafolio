@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { getProjects } from "@/services/project";
 import { Project } from "@/interfaces/intercafe";
-import NavMain from "@/components/navMain/NavMain";
 import PortaCard from "@/components/PortfolioCard/portaCard";
 import ProjectModal from "@/components/PortfolioCard/ProjectModal/ProjectModal";
 
@@ -35,11 +34,11 @@ export default function PortafolioPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#e4efe2] text-green-900">
-      <NavMain />
+      
 
       <section
-        className="relative flex flex-col items-center justify-center w-full min-h-screen bg-cover bg-center bg-no-repeat px-6 py-12"
-        style={{ backgroundImage: "url('/images/home/fondo_manos.png')" }}
+        className="relative min-h-screen w-screen flex flex-col justify-center items-center bg-[url('/images/home/fondo_manos.png')] bg-cover bg-center bg-no-repeat px-6 py-12"
+
       >
         <div className="absolute inset-0 bg-black/40"></div>
 

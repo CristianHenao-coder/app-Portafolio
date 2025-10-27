@@ -1,9 +1,6 @@
 "use client";
 
-
-
 import Image from "next/image";
-import NavMain from "@/components/navMain/NavMain";
 import { Anton } from "next/font/google";
 
 
@@ -15,15 +12,13 @@ export default function Home() {
   return (
    
    <>
-    <NavMain />
+
   
     <main className="flex flex-col w-full bg-[#e4efe2] text-green-900">
 
   <section
-  className="relative min-h-screen w-screen flex flex-col justify-center items-center
-             bg-cover bg-center bg-no-repeat"
-  style={{ backgroundImage: "url('/images/home/portada_Home.png')" }}
->
+  className= "relative min-h-screen w-screen flex flex-col justify-center items-center bg-[url('/images/home/portada_Home.png')] bg-cover bg-center bg-no-repeat px-6 py-12">
+
   {/*  Capa de oscurecimiento */}
   <div className="absolute inset-0 bg-black/30"></div>
 
@@ -42,7 +37,7 @@ export default function Home() {
   </div>
 
 
-  <div className="absolute bottom-0 flex justify-center w-full z-50">
+  <div className="absolute bottom-0 flex justify-center w-full z-50 ">
 
     <Image
       src="/images/persona-meditando.png"

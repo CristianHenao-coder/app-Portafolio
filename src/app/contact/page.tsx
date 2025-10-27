@@ -64,9 +64,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElemen
 
     
     <section
-        className="relative flex flex-col items-center justify-center w-full min-h-screen bg-cover bg-center bg-no-repeat px-6 py-12"
-        style={{ backgroundImage: "url('/images/home/fondo_manos.png')" }}
-        >
+        className="relative min-h-screen w-screen flex flex-col justify-center items-center bg-[url('/images/home/portada_Home.png')] bg-cover bg-center bg-no-repeat px-6 py-12">
             
             <form
         onSubmit={handleSubmit}
