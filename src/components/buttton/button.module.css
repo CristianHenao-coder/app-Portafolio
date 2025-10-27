@@ -1,27 +1,38 @@
-.miButton {
-  /* 🎨 Colores y fondo */
-  background: linear-gradient(135deg, #007bff, #0056b3);
-  color: #ffffff;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  /* 📏 Tamaño y forma */
-  padding: 10px 18px;
-  border: none;
-  border-radius: 12px;
-
-  /* 💻 Interacción */
+.btn {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
   cursor: pointer;
-  transition: all 0.25s ease;
-
-  /* ✨ Tipografía */
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-
-  /* 🧱 Prevención */
+  transition: all 0.3s ease-in-out;
   outline: none;
+  border: none;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+
+.primary {
+  background-color: #3c5b48;
+  color: white;
+  box-shadow: 0 4px 10px rgba(60, 91, 72, 0.4);
+}
+
+.primary:hover {
+  background-color: #2f4636;
+  box-shadow: 0 6px 14px rgba(60, 91, 72, 0.6);
+  transform: translateY(-2px);
+}
+
+
+.secondary {
+  background-color: transparent;
+  color: #3c5b48;
+  border: 2px solid #3c5b48;
+}
+
+.secondary:hover {
+  background-color: #3c5b48;
+  color: white;
+  transform: scale(1.03);
 }

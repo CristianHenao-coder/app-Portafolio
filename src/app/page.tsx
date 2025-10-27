@@ -20,7 +20,7 @@ export default function Home() {
     <main className="flex flex-col w-full bg-[#e4efe2] text-green-900">
 
   <section
-  className="relative min-h-screen w-screen flex flex-col justify-center items-center overflow-hidden
+  className="relative min-h-screen w-screen flex flex-col justify-center items-center
              bg-cover bg-center bg-no-repeat"
   style={{ backgroundImage: "url('/images/home/portada_Home.png')" }}
 >

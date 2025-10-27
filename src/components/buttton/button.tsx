@@ -1,20 +1,32 @@
-import { JSX } from "react"
-import style from "./button.module.css"
+"use client";
 
+import React from "react";
+import styles from "./button.module.css";
 
 interface ButtonProps {
-    label: string,
-    icon: React.JSX.Element,
-    onClick: ()=> void,
+  text: string;
+  onClick?: () => void;
+  type?: "button" | "submit" | "reset";
+  variant?: "primary" | "secondary";
 }
 
-
-export const Button = ({label,onClick,icon}:ButtonProps) => {
+const Button: React.FC<ButtonProps> = ({
+  text,
+  onClick,
+  type = "button",
+  variant = "primary",
+}) => {
   return (
-
-    <button className={style.miButton} onClick={onClick} >
-        <div>{label}</div>
-        <div>{icon}</div>
+    <button
+      type={type}
+      onClick={onClick}
+      className={`${styles.btn} ${
+        variant === "secondary" ? styles.secondary : styles.primary
+      }`}
+    >
+      {text}
     </button>
-  )
-}
+  );
+};
+
+export default Button;

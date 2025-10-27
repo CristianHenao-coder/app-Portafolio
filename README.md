@@ -10,13 +10,13 @@ npm run dev
 
 
 # 1️⃣ Crea la nueva rama
-git checkout -b fix/personaje-frontal
+git checkout -b dev....
 
 # 2️⃣ Agrega los cambios
 git add .
 
 # 3️⃣ Crea el commit
-git commit -m "Fix: personaje meditando visible al frente"
+git commit -m "......"
 
 # 4️⃣ Sube la nueva rama al repo remoto
-git push origin fix/personaje-frontal
+git push origin origin dev...
