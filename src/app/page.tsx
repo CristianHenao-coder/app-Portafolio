@@ -1,116 +1,163 @@
-"use client"
+"use client";
 
 
-import { useEffect, useState } from "react";
-import { count, error } from "console";
-import Link from "next/link";
-import { Notificaction } from '@/helpers/utils';
-import { ToastContainer } from 'react-toastify';
-import { Button } from "@/components/buttton/button"; // Ajusta la ruta según tu estructura
-import { FaArrowRight } from "react-icons/fa"; // Ejemplo de icono
 
-// ✅ Componente de Next.js para navegación interna sin recargar la página.
+import Image from "next/image";
+import NavMain from "@/components/navMain/NavMain";
+import { Anton } from "next/font/google";
+
+
+const anton = Anton({ subsets: ["latin"], weight: "400" });
+
+
 
 export default function Home() {
-  const [count, setCount] = useState(0);
+  return (
+   
+   <>
+    <NavMain />
+  
+    <main className="flex flex-col w-full bg-[#e4efe2] text-green-900">
 
-  useEffect(() => {
-    if (count<0){
-      Notificaction("que pasa vale", "error")
-    }
-    if (count>10){
-      Notificaction("vampos por más", "success")
-    }
+  <section
+  className="relative min-h-screen w-screen flex flex-col justify-center items-center overflow-hidden
+             bg-cover bg-center bg-no-repeat"
+  style={{ backgroundImage: "url('/images/home/portada_Home.png')" }}
+>
+  {/*  Capa de oscurecimiento */}
+  <div className="absolute inset-0 bg-black/30"></div>
 
-  },[count])
+  {/* Contenedor de texto (independiente del resto) */}
+  <div className="absolute top-[12%] flex flex-col items-center z-30">
+    <h1 className="text-white font-semibold text-center text-sm md:text-lg tracking-wide mb-2">
+      Desarrollo web moderno con React, Next.js y TailwindCSS
+    </h1>
 
-  ///agregar toastre nuyevo botton impementado 
-
-    const handleClick = () => {
-    alert("¡Hiciste clic en el botón!");
-  };
-
-
-  const handleCountPlus = ()=> {
-
-    if (count < 15) {setCount(count+1)
-  }else {
-     Notificaction("no se puede más", "error")
-  }
-}
+    <h2
+      className={`${anton.className} text-[20vw] md:text-[18vw] text-[#e6e6e6]
+                  uppercase tracking-[-0.03em] leading-none drop-shadow-[4px_4px_10px_rgba(0,0,0,0.6)]`}
+    >
+      PORTAFOLIO
+    </h2>
+  </div>
 
 
- return (
-    <div className="h-screen flex flex-col justify-center items-center bg-black text-white">
-      {/*
-        h-screen → hace que el contenedor ocupe el 100% de la altura de la pantalla.
-        flex → usa Flexbox.
-        flex-col → organiza los elementos en columna (primero el texto, luego el botón).
-        justify-center → centra verticalmente.
-        items-center → centra horizontalmente.
-        bg-black → fondo completamente negro.
-        text-white → todo el texto por defecto será blanco.
-      */}
+  <div className="absolute bottom-0 flex justify-center w-full z-50">
 
-      <h1 className="text-4xl font-bold mb-8 tracking-wide">
-        Bienvenido a mi Portafolio
-      </h1>
-      {/*
-        text-4xl → fuente grande (~2.25rem).
-        font-bold → texto en negrita fuerte.
-        mb-8 → margen inferior de 2rem (espacio entre el título y el botón).
-        tracking-wide → aumenta el espacio entre letras (más aire).
-      */}
+    <Image
+      src="/images/persona-meditando.png"
+      alt="Persona meditando"
+      width={700}
+      height={700}
+      className="object-contain drop-shadow-2xl"
+    />
+  </div>
 
-      <Link
-        href={"/products"}
-        className="bg-purple-700 hover:bg-purple-800 text-white font-medium py-3 px-6 rounded-xl transition-colors duration-300 shadow-lg cursor-pointer mb-6"
-      >
-        Ir a Productos
-      </Link>
-      {/*
-        bg-purple-700 → color morado principal del botón.
-        hover:bg-purple-800 → tono morado más oscuro al pasar el mouse.
-        text-white → texto blanco sobre fondo morado.
-        font-medium → grosor medio de fuente.
-        py-3 px-6 → padding vertical 0.75rem y horizontal 1.5rem.
-        rounded-xl → bordes redondeados grandes.
-        transition-colors duration-300 → animación suave de cambio de color en 0.3s.
-        shadow-lg → sombra suave para resaltar el botón.
-        cursor-pointer → muestra el cursor tipo mano.
-      */}
+  {/* Íconos flotando en forma de ola */}
+  <div className="absolute w-[999px] h-[400px] flex justify-center items-center z-40 bottom-[18%]">
 
-      {/* nuevo boton creado */}
-          <div style={{ display: "flex", justifyContent: "center", marginTop: "100px" }}>
-      <Button label="Continuar" icon={<FaArrowRight />} onClick={handleClick} />
-    </div>
-          <div className="bg-gradient-to-r from-blue-500 to-purple-700 p-3 rounded-xl flex justify-center items-center mt-6">
-            {/* Contenedor del contador con color azul morado */}
-              <div className="flex items-center space-x-4">
-                <div 
-                  onClick={() => setCount(count - 1)} 
-                  className="bg-purple-800 hover:bg-purple-900 text-white py-2 px-4 rounded-xl cursor-pointer"
-                >
-                  -1
-                </div>
-                <h2 className="text-white text-2xl">{count}</h2>
-                <div 
-                  onClick={() => setCount(0)} 
-                  className="bg-purple-800 hover:bg-purple-900 text-white py-2 px-4 rounded-xl cursor-pointer"
-                >
-                  reset
-                </div>
-                <div 
-                  onClick={handleCountPlus} 
-                  className="bg-purple-800 hover:bg-purple-900 text-white py-2 px-4 rounded-xl cursor-pointer"
-                >
-                  +1
-                </div>
-                <ToastContainer/>
-
-                
-            </div>
+    
+    <div className="absolute left-[2%] flex items-center gap-6">
+      <div className="translate-y-[15px]">
+        <Image src="/images/react-icon.png" alt="React" width={77} height={77} />
+      </div>
+      <div className="-translate-y-[10px]">
+        <Image src="/images/python-icon.png" alt="Python" width={77} height={77} />
+      </div>
+      <div className="translate-y-[25px]">
+        <Image src="/images/angular-icon.png" alt="Angular" width={77} height={77} />
       </div>
     </div>
+
+
+    <div className="absolute right-[2%] flex items-center gap-6">
+      <div className="translate-y-[25px]">
+        <Image src="/images/html-icon.png" alt="HTML" width={77} height={77} />
+      </div>
+      <div className="-translate-y-[10px]">
+        <Image src="/images/js-icon.png" alt="JavaScript" width={77} height={77} />
+      </div>
+      <div className="translate-y-[15px]">
+        <Image src="/images/css-icon.png" alt="CSS" width={77} height={77} />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  
+      <section className="min-h-screen flex flex-col md:flex-row justify-center items-center gap-10 px-10  bg-[url('/images/home/fondo_manos.png')] bg-cover bg-center text-white">
+        <div className="w-full md:w-1/2 flex justify-center">
+          <Image
+            src="/images/cristian-formal.png"
+            alt="Cristian Henao"
+            width={800}
+            height={800}
+            className="rounded-2xl shadow-lg"
+          />
+        </div>
+        <div className="w-full md:w-1/2 text-left">
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
+            CRISTIAN HENAO
+          </h2>
+          <p className="text-lg leading-relaxed mb-6">
+            Soy Cris, una persona curiosa y apasionada por aprender y crear.
+              Me gusta entender cómo funcionan las cosas y encontrar formas de mejorarlas.
+              Trabajo en desarrollo web, con conocimientos en JavaScript, HTML, CSS, React, Next.js, MongoDB y Axios.
+              Sé crear APIs, aplicar métodos CRUD y trabajar en equipo con GitHub, Jira y Azure.
+              Disfruto los retos, liderar proyectos y aportar ideas que sumen valor real.
+          </p>
+
+          <div className="flex gap-5 mt-5">
+            <a href="#" className="hover:scale-110 transition-transform">
+              <Image src="/images/instagram.png" alt="Instagram" width={60} height={60} />
+            </a>
+            <a href="#" className="hover:scale-110 transition-transform">
+              <Image src="/images/github.png" alt="GitHub" width={60} height={60} />
+            </a>
+            <a href="#" className="hover:scale-110 transition-transform">
+              <Image src="/images/linkedin.png" alt="LinkedIn" width={60} height={60} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="min-h-screen flex flex-col md:flex-row justify-center items-center gap-10 px-10 bg-[#f6f6f6]  text-green-900">
+        <div className="w-full md:w-1/2 text-left">
+          <h3 className="text-3xl font-semibold mb-2">
+            Marketing Digital con IA (2022)
+          </h3>
+          <p className="text-lg leading-relaxed mb-6">
+              También ayudo a empresas de distintos sectores —como odontología, restaurantes, spa a crecer con estrategias digitales.
+              Creo embudos de venta, gestiono campañas publicitarias y aplico copywriting persuasivo para atraer y conectar con el público correcto.
+              Además, desarrollo chatbots con inteligencia artificial que automatizan la atención al cliente y mejoran la eficiencia del negocio,
+             combino la tecnología y el marketing para crear soluciones que generen resultados reales.  
+                  
+          </p>
+          <div className="flex gap-5">
+            <a href="#" className="hover:scale-110 transition-transform">
+              <p>Marketing Artificial</p>
+              <Image src="/images/instagram.png" alt="Instagram" width={80} height={80} />
+            </a>
+            
+            <a href="#" className="hover:scale-110 transition-transform">
+              <p>Inmobiliaria </p>
+              <Image src="/images/instagram.png" alt="Instagram" width={80} height={80} />
+            </a>
+          </div>
+        </div>
+
+        <div className="w-full md:w-1/2 flex justify-center">
+          <Image
+            src="/images/cristian-leadership.png"
+            alt="Liderazgo"
+            width={800}
+            height={800}
+            className="rounded-2xl shadow-lg"
+          />
+        </div>
+      </section>
+    </main>
+  </>
   );
 }

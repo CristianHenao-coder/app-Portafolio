@@ -5,8 +5,8 @@ const ProjectSchema = new Schema(
     
     title: { type: String, required: true },
     description: { type: String, required: true },
-    image: { type: String},
-    link: { type: String },
+    image: { type: String, required: false },
+    language: { type: [String], required: false }
 
   },
 
@@ -16,5 +16,5 @@ const ProjectSchema = new Schema(
   }
 );
 
-const Project = models.project || model("Projects", ProjectSchema);
+const Project = models.Project || model("Project", ProjectSchema);
 export default Project;
