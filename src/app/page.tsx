@@ -1,65 +1,163 @@
+"use client";
+
+
+
 import Image from "next/image";
+import NavMain from "@/components/navMain/NavMain";
+import { Anton } from "next/font/google";
+
+
+const anton = Anton({ subsets: ["latin"], weight: "400" });
+
+
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+   
+   <>
+    <NavMain />
+  
+    <main className="flex flex-col w-full bg-[#e4efe2] text-green-900">
+
+  <section
+  className="relative min-h-screen w-screen flex flex-col justify-center items-center overflow-hidden
+             bg-cover bg-center bg-no-repeat"
+  style={{ backgroundImage: "url('/images/home/portada_Home.png')" }}
+>
+  {/*  Capa de oscurecimiento */}
+  <div className="absolute inset-0 bg-black/30"></div>
+
+  {/* Contenedor de texto (independiente del resto) */}
+  <div className="absolute top-[12%] flex flex-col items-center z-30">
+    <h1 className="text-white font-semibold text-center text-sm md:text-lg tracking-wide mb-2">
+      Desarrollo web moderno con React, Next.js y TailwindCSS
+    </h1>
+
+    <h2
+      className={`${anton.className} text-[20vw] md:text-[18vw] text-[#e6e6e6]
+                  uppercase tracking-[-0.03em] leading-none drop-shadow-[4px_4px_10px_rgba(0,0,0,0.6)]`}
+    >
+      PORTAFOLIO
+    </h2>
+  </div>
+
+
+  <div className="absolute bottom-0 flex justify-center w-full z-50">
+
+    <Image
+      src="/images/persona-meditando.png"
+      alt="Persona meditando"
+      width={700}
+      height={700}
+      className="object-contain drop-shadow-2xl"
+    />
+  </div>
+
+  {/* Íconos flotando en forma de ola */}
+  <div className="absolute w-[999px] h-[400px] flex justify-center items-center z-40 bottom-[18%]">
+
+    
+    <div className="absolute left-[2%] flex items-center gap-6">
+      <div className="translate-y-[15px]">
+        <Image src="/images/react-icon.png" alt="React" width={77} height={77} />
+      </div>
+      <div className="-translate-y-[10px]">
+        <Image src="/images/python-icon.png" alt="Python" width={77} height={77} />
+      </div>
+      <div className="translate-y-[25px]">
+        <Image src="/images/angular-icon.png" alt="Angular" width={77} height={77} />
+      </div>
     </div>
+
+
+    <div className="absolute right-[2%] flex items-center gap-6">
+      <div className="translate-y-[25px]">
+        <Image src="/images/html-icon.png" alt="HTML" width={77} height={77} />
+      </div>
+      <div className="-translate-y-[10px]">
+        <Image src="/images/js-icon.png" alt="JavaScript" width={77} height={77} />
+      </div>
+      <div className="translate-y-[15px]">
+        <Image src="/images/css-icon.png" alt="CSS" width={77} height={77} />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  
+      <section className="min-h-screen flex flex-col md:flex-row justify-center items-center gap-10 px-10  bg-[url('/images/home/fondo_manos.png')] bg-cover bg-center text-white">
+        <div className="w-full md:w-1/2 flex justify-center">
+          <Image
+            src="/images/cristian-formal.png"
+            alt="Cristian Henao"
+            width={800}
+            height={800}
+            className="rounded-2xl shadow-lg"
+          />
+        </div>
+        <div className="w-full md:w-1/2 text-left">
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
+            CRISTIAN HENAO
+          </h2>
+          <p className="text-lg leading-relaxed mb-6">
+            Soy Cris, una persona curiosa y apasionada por aprender y crear.
+              Me gusta entender cómo funcionan las cosas y encontrar formas de mejorarlas.
+              Trabajo en desarrollo web, con conocimientos en JavaScript, HTML, CSS, React, Next.js, MongoDB y Axios.
+              Sé crear APIs, aplicar métodos CRUD y trabajar en equipo con GitHub, Jira y Azure.
+              Disfruto los retos, liderar proyectos y aportar ideas que sumen valor real.
+          </p>
+
+          <div className="flex gap-5 mt-5">
+            <a href="#" className="hover:scale-110 transition-transform">
+              <Image src="/images/instagram.png" alt="Instagram" width={60} height={60} />
+            </a>
+            <a href="#" className="hover:scale-110 transition-transform">
+              <Image src="/images/github.png" alt="GitHub" width={60} height={60} />
+            </a>
+            <a href="#" className="hover:scale-110 transition-transform">
+              <Image src="/images/linkedin.png" alt="LinkedIn" width={60} height={60} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="min-h-screen flex flex-col md:flex-row justify-center items-center gap-10 px-10 bg-[#f6f6f6]  text-green-900">
+        <div className="w-full md:w-1/2 text-left">
+          <h3 className="text-3xl font-semibold mb-2">
+            Marketing Digital con IA (2022)
+          </h3>
+          <p className="text-lg leading-relaxed mb-6">
+              También ayudo a empresas de distintos sectores —como odontología, restaurantes, spa a crecer con estrategias digitales.
+              Creo embudos de venta, gestiono campañas publicitarias y aplico copywriting persuasivo para atraer y conectar con el público correcto.
+              Además, desarrollo chatbots con inteligencia artificial que automatizan la atención al cliente y mejoran la eficiencia del negocio,
+             combino la tecnología y el marketing para crear soluciones que generen resultados reales.  
+                  
+          </p>
+          <div className="flex gap-5">
+            <a href="#" className="hover:scale-110 transition-transform">
+              <p>Marketing Artificial</p>
+              <Image src="/images/instagram.png" alt="Instagram" width={80} height={80} />
+            </a>
+            
+            <a href="#" className="hover:scale-110 transition-transform">
+              <p>Inmobiliaria </p>
+              <Image src="/images/instagram.png" alt="Instagram" width={80} height={80} />
+            </a>
+          </div>
+        </div>
+
+        <div className="w-full md:w-1/2 flex justify-center">
+          <Image
+            src="/images/cristian-leadership.png"
+            alt="Liderazgo"
+            width={800}
+            height={800}
+            className="rounded-2xl shadow-lg"
+          />
+        </div>
+      </section>
+    </main>
+  </>
   );
 }
