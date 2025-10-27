@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Página Web Multired",
+    "description": "SystemBreak es una plataforma que permite controlar y administrar computadores de manera remota con conexión segura, desarrollada con Python, FastAPI, HTML y CSS.",
+    "image": "/images/5.png",
+    "language": ["Python", "FastAPI", "HTML", "CSS", "Networking"]
+  },
+  {
+    "title": "Coffee Landing Page",
+    "description": "Landing page moderna y minimalista para una marca artesanal de café, optimizada para SEO y responsive en todos los dispositivos.",
+    "image": "/images/6.png",
+    "language": ["React", "TailwindCSS", "Next.js"]
+  },
+  {
+    "title": "Chatbot Inteligente",
+    "description": "Desarrollé un chatbot con inteligencia artificial para atención al cliente en WhatsApp, con respuestas automáticas y base de conocimiento integrada.",
+    "image": "/images/7.png",
+    "language": ["Flask", "Python", "OpenAI API", "Twilio"]
+  },
+  {
+    "title": "E-commerce Full Stack",
+    "description": "Tienda en línea completa con pasarela de pagos, carrito de compras, panel de administración y autenticación JWT.",
+    "image": "/images/8.png",
+    "language": ["Django", "React", "PostgreSQL", "JWT"]
+  },
+  {
+    "title": "TechNova Dashboard",
+    "description": "Sistema de gestión de productos y usuarios con CRUD completo, filtros avanzados, conexión MongoDB y diseño profesional con TypeScript.",
+    "image": "/images/9.png",
+    "language": ["Next.js", "TypeScript", "MongoDB", "Axios"]
+  }
+]
